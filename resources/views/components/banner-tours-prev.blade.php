@@ -1,3 +1,20 @@
+<a href="https://www.mirturizma46.ru/tour/sankt-peterburg-zima" class="item buss_item">
+
+    <video autoplay muted loop playsinline poster="{{ asset('video/spb_new_year.webp') }}" class="_video">
+        <source src="{{ asset('video/spb_new_year.mp4') }}" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+    <div class="text">
+        Новогодний Санкт-Петербург
+    </div>
+    <div class="label price_label">
+        от 37 000 ₽
+    </div>
+</a>
+
+{{--
+
 <a href="/black_friday" class="item buss_item">
 
     <video autoplay muted loop playsinline poster="{{ asset('video/spb_new_year.webp') }}" class="_video">
@@ -12,10 +29,6 @@
         скидки до 20%
     </div>
 </a>
-
-
-{{--
-
 
 
 
