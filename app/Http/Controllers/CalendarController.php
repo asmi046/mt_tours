@@ -58,7 +58,7 @@ class CalendarController extends Controller
 
     public function index($month = null)
     {
-        $curent_month = $month ? $month : date('d.m.Y', strtotime('01.11.2026'));
+        $curent_month = $month ? $month : date('d.m.Y', strtotime('01.12.2026'));
 
         $src_event = Calendar::all();
         $events = [];
@@ -89,12 +89,6 @@ class CalendarController extends Controller
         }
 
         $selector = [
-
-
-            [
-                'text' => CalendarServices::get_month_year('01.09.2026'),
-                'param' => '01.09.2026',
-            ],
             [
                 'text' => CalendarServices::get_month_year('01.10.2026'),
                 'param' => '01.10.2026',
@@ -110,6 +104,10 @@ class CalendarController extends Controller
             [
                 'text' => CalendarServices::get_month_year('01.01.2027'),
                 'param' => '01.01.2027',
+            ],
+            [
+                'text' => CalendarServices::get_month_year('01.02.2027'),
+                'param' => '01.02.2027',
             ],
         ];
 
