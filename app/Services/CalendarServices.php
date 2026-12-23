@@ -106,6 +106,7 @@ class CalendarServices
         ];
 
         $month = intval($month);
+        $year = intval($year);
         $out = '
 		<div class="calendar-item">
 
@@ -124,22 +125,35 @@ class CalendarServices
         $day_week--;
 
         $out .= '<tr>';
-
-        for ($x = 0; $x < $day_week; $x++) {
-            $out .= '<td class="calendar-day no_event"></td>';
-        }
+        $row_open = true;
 
         $days_counter = 0;
         $days_month = date('t', mktime(0, 0, 0, $month, 1, $year));
         $t_index = 0;
+
+        if ($day_week > 0) {
+            $prev_month = $month - 1;
+            $prev_year = $year;
+            if ($prev_month == 0) {
+                $prev_month = 12;
+                $prev_year--;
+            }
+            $prev_days_month = date('t', mktime(0, 0, 0, $prev_month, 1, $prev_year));
+            $first_day = $prev_days_month - $day_week + 1;
+            for ($x = 0; $x < $day_week; $x++) {
+                $out .= self::renderDayCell($first_day + $x, $prev_month, $prev_year, $events, $prazdniki, $work_wih, $t_index);
+            }
+        }
 
         for ($day = 1; $day <= $days_month; $day++) {
             $out .= self::renderDayCell($day, $month, $year, $events, $prazdniki, $work_wih, $t_index);
 
             if ($day_week == 6) {
                 $out .= '</tr>';
+                $row_open = false;
                 if (($days_counter + 1) != $days_month) {
                     $out .= '<tr>';
+                    $row_open = true;
                 }
                 $day_week = -1;
             }
@@ -160,7 +174,7 @@ class CalendarServices
             }
         }
 
-        $out .= '</tr></table></div>';
+        $out .= ($row_open ? '</tr>' : '').'</table></div>';
 
         return $out;
     }
