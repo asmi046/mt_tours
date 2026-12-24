@@ -48,7 +48,7 @@
 
                 <div class="field">
                     <label for="c_dr">Дата рождения<sup>*</sup></label>
-                    <input v-model="client_data.dr" :class="{_error: client_error_field.dr}" id="c_dr" type="text" placeholder="ДД.ММ.ГГГГ">
+                    <input ref="drInput" v-model="client_data.dr" :class="{_error: client_error_field.dr}" id="c_dr" type="text" placeholder="__.__.____">
                 </div>
 
 
@@ -91,7 +91,8 @@
 </template>
 
 <script setup>
-    import { reactive, ref, watch } from 'vue';
+    import { reactive, ref, watch, onMounted, onBeforeUnmount } from 'vue';
+    import IMask from 'imask';
 
     const props = defineProps({
         uuid: String
@@ -102,6 +103,27 @@
     let loader = ref(false)
     let enpty_pay_data = ref(false)
 
+
+    const drInput = ref(null)
+    let drMask = null
+
+    onMounted(() => {
+        drMask = IMask(drInput.value, {
+            mask: Date,
+            min: new Date(1920, 0, 1),
+            max: new Date(),
+            lazy: false,
+            overwrite: true
+        })
+
+        drMask.on('accept', () => {
+            client_data.dr = drMask.value
+        })
+    })
+
+    onBeforeUnmount(() => {
+        if (drMask) drMask.destroy()
+    })
 
     let client_data = reactive({
         fio: '',
